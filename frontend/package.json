@@ -1,0 +1,38 @@
+{
+  "name": "mpl2k25-frontend",
+  "version": "1.0.0",
+  "description": "MPL 2K25 Team Management System - Frontend Interface",
+  "main": "script.js",
+  "scripts": {
+    "dev": "live-server --port=8000 --open=./index.html --watch=.",
+    "start": "live-server --port=8000 --open=./index.html",
+    "build": "echo \"No build process required for static site\"",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "lint": "echo \"Linting not configured\""
+  },
+  "keywords": [
+    "mpl",
+    "team-management",
+    "frontend",
+    "html",
+    "css",
+    "javascript"
+  ],
+  "author": "RMC Development Team",
+  "license": "MIT",
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  },
+  "engines": {
+    "node": ">=14.0.0",
+    "npm": ">=6.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/your-org/RMC-MPL25.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-org/RMC-MPL25/issues"
+  },
+  "homepage": "https://github.com/your-org/RMC-MPL25#readme"
+}

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile - MPL 2K25</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <i class="fas fa-trophy"></i>
+        <span>MPL 2K25</span>
+      </div>
+      
+      <div class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link" data-page="dashboard">
+          <i class="fas fa-home"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="teams.html" class="nav-link" data-page="teams">
+          <i class="fas fa-users"></i>
+          <span>Teams</span>
+        </a>
+        <a href="players.html" class="nav-link" data-page="players">
+          <i class="fas fa-user-friends"></i>
+          <span>Players</span>
+        </a>
+        <a href="profile.html" class="nav-link active" data-page="profile">
+          <i class="fas fa-user"></i>
+          <span>Profile</span>
+        </a>
+        <div class="nav-divider"></div>
+        <a href="#" class="nav-link" id="logoutBtn">
+          <i class="fas fa-sign-out-alt"></i>
+          <span>Logout</span>
+        </a>
+      </div>
+      
+      <div class="nav-toggle" id="navToggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Profile Page -->
+    <div id="profilePage" class="page active">
+      <div class="page-header">
+        <h1>Profile</h1>
+        <p>Manage your account information and settings</p>
+      </div>
+
+      <div class="profile-container">
+        <!-- Profile Overview -->
+        <div class="profile-card">
+          <div class="profile-header">
+            <div class="profile-avatar">
+              <i class="fas fa-user"></i>
+            </div>
+            <div class="profile-info">
+              <h2 id="userFullName">User Name</h2>
+              <p id="userRole">Role</p>
+              <p id="userEmail">Email</p>
+              <p id="userUsername">@username</p>
+            </div>
+            <div class="profile-actions">
+              <button class="btn btn-primary" id="editProfileBtn">
+                <i class="fas fa-edit"></i>
+                Edit Profile
+              </button>
+            </div>
+          </div>
+          
+          <div class="profile-stats">
+            <div class="stat">
+              <span class="stat-value" id="userTeamsCount">0</span>
+              <span class="stat-label">Teams Created</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value" id="userLastLogin">Never</span>
+              <span class="stat-label">Last Login</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value" id="userMemberSince">Unknown</span>
+              <span class="stat-label">Member Since</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Profile Details -->
+        <div class="profile-details">
+          <div class="detail-section">
+            <h3>Personal Information</h3>
+            <div class="detail-grid">
+              <div class="detail-item">
+                <span class="detail-label">First Name</span>
+                <span class="detail-value" id="userFirstName">Not provided</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Last Name</span>
+                <span class="detail-value" id="userLastName">Not provided</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Phone</span>
+                <span class="detail-value" id="userPhone">Not provided</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Roll Number</span>
+                <span class="detail-value" id="userRollNumber">Not provided</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Year</span>
+                <span class="detail-value" id="userYear">Not provided</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Department</span>
+                <span class="detail-value" id="userDepartment">Not provided</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Section</span>
+                <span class="detail-value" id="userSection">Not provided</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- User's Teams -->
+          <div class="detail-section">
+            <h3>My Teams</h3>
+            <div class="user-teams" id="userTeams">
+              <!-- User's teams will be loaded here -->
+            </div>
+          </div>
+
+          <!-- Admin Section (Admin only) -->
+          <div class="detail-section" id="adminSection" style="display: none;">
+            <h3>Admin Panel</h3>
+            <div class="admin-actions">
+              <button class="btn btn-outline" id="manageUsersBtn">
+                <i class="fas fa-users-cog"></i>
+                Manage Users
+              </button>
+              <button class="btn btn-outline" id="googleSheetsBtn">
+                <i class="fas fa-table"></i>
+                Google Sheets
+              </button>
+              <button class="btn btn-outline" id="exportDataBtn">
+                <i class="fas fa-download"></i>
+                Export Data
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Loading Spinner -->
+  <div class="loading-spinner" id="loadingSpinner">
+    <div class="spinner"></div>
+    <p>Loading...</p>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Profile Edit Modal -->
+  <div class="modal" id="profileEditModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="modal-title">
+          <i class="fas fa-edit"></i>
+          <span>Edit Profile</span>
+        </div>
+        <button class="close-btn" id="closeProfileEditModal">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="profileEditForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="editFirstName">First Name</label>
+              <input type="text" id="editFirstName" placeholder="Enter first name" required>
+            </div>
+            <div class="form-group">
+              <label for="editLastName">Last Name</label>
+              <input type="text" id="editLastName" placeholder="Enter last name" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="editPhone">Phone</label>
+            <input type="tel" id="editPhone" placeholder="Enter phone number">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="editRollNumber">Roll Number</label>
+              <input type="text" id="editRollNumber" placeholder="Enter roll number">
+            </div>
+            <div class="form-group">
+              <label for="editYear">Year</label>
+              <select id="editYear">
+                <option value="">Select year</option>
+                <option value="1">1st Year</option>
+                <option value="2">2nd Year</option>
+                <option value="3">3rd Year</option>
+                <option value="4">4th Year</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="editDepartment">Department</label>
+              <input type="text" id="editDepartment" placeholder="Enter department">
+            </div>
+            <div class="form-group">
+              <label for="editSection">Section</label>
+              <input type="text" id="editSection" placeholder="Enter section">
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-outline" id="cancelProfileEdit">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="saveProfileEdit">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Change Password Modal -->
+  <div class="modal" id="changePasswordModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="modal-title">
+          <i class="fas fa-key"></i>
+          <span>Change Password</span>
+        </div>
+        <button class="close-btn" id="closeChangePasswordModal">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="changePasswordForm">
+          <div class="form-group">
+            <label for="currentPassword">Current Password</label>
+            <input type="password" id="currentPassword" placeholder="Enter current password" required>
+          </div>
+          <div class="form-group">
+            <label for="newPassword">New Password</label>
+            <input type="password" id="newPassword" placeholder="Enter new password" required>
+          </div>
+          <div class="form-group">
+            <label for="confirmNewPassword">Confirm New Password</label>
+            <input type="password" id="confirmNewPassword" placeholder="Confirm new password" required>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-outline" id="cancelChangePassword">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="saveNewPassword">Change Password</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Users Modal -->
+  <div class="modal" id="adminUsersModal">
+    <div class="modal-content large">
+      <div class="modal-header">
+        <div class="modal-title">
+          <i class="fas fa-users-cog"></i>
+          <span>Manage Users</span>
+        </div>
+        <button class="close-btn" id="closeAdminUsersModal">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="admin-controls">
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchUsers" placeholder="Search users...">
+          </div>
+          <div class="filter-group">
+            <select id="roleFilter">
+              <option value="">All Roles</option>
+              <option value="admin">Admin</option>
+              <option value="mentor">Mentor</option>
+              <option value="player">Player</option>
+            </select>
+            <select id="statusFilter">
+              <option value="">All Status</option>
+              <option value="active">Active</option>
+              <option value="inactive">Inactive</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="table-container">
+          <table class="data-table" id="usersTable">
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Last Login</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="usersTableBody">
+              <!-- Users will be loaded here -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Google Sheets Modal -->
+  <div class="modal" id="googleSheetsModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="modal-title">
+          <i class="fas fa-table"></i>
+          <span>Google Sheets Integration</span>
+        </div>
+        <button class="close-btn" id="closeGoogleSheetsModal">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="sheets-info">
+          <p>Connect your Google Sheets to automatically sync team and player data.</p>
+          <div class="sheets-status">
+            <span class="status-indicator" id="sheetsStatus">Not Connected</span>
+            <span id="sheetsStatusText">Google Sheets is not configured</span>
+          </div>
+        </div>
+        <div class="sheets-actions">
+          <button class="btn btn-primary" id="connectSheetsBtn">
+            <i class="fas fa-link"></i>
+            Connect Google Sheets
+          </button>
+          <button class="btn btn-outline" id="syncDataBtn" style="display: none;">
+            <i class="fas fa-sync"></i>
+            Sync Data
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/profile.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

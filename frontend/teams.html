@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teams - MPL 2K25</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <i class="fas fa-trophy"></i>
+        <span>MPL 2K25</span>
+      </div>
+      
+      <div class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link" data-page="home">
+          <i class="fas fa-home"></i>
+          <span>Home</span>
+        </a>
+        <a href="teams.html" class="nav-link active" data-page="teams">
+          <i class="fas fa-users"></i>
+          <span>Teams</span>
+        </a>
+        <a href="players.html" class="nav-link" data-page="players">
+          <i class="fas fa-user-friends"></i>
+          <span>Players</span>
+        </a>
+        <a href="rules.html" class="nav-link" data-page="rules">
+          <i class="fas fa-book"></i>
+          <span>Rules</span>
+        </a>
+        <div class="nav-divider"></div>
+        <a href="#" class="nav-link" id="adminLoginBtn">
+          <i class="fas fa-shield-alt"></i>
+          <span>Admin Login</span>
+        </a>
+        <a href="#" class="nav-link hidden" id="logoutBtn">
+          <i class="fas fa-sign-out-alt"></i>
+          <span>Logout</span>
+        </a>
+      </div>
+      
+      <div class="nav-toggle" id="navToggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Teams Page -->
+    <div id="teamsPage" class="page active">
+      <div class="page-header">
+        <h1>Teams</h1>
+        <p>Manage tournament teams and players</p>
+        <div class="page-actions">
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchTeams" placeholder="Search teams...">
+          </div>
+          <button class="btn btn-primary hidden" id="createTeamBtn">
+            <i class="fas fa-plus"></i>
+            <span>Create Team</span>
+          </button>
+          <button class="btn btn-outline" id="adminLoginBtn">
+            <i class="fas fa-shield-alt"></i>
+            <span>Admin Login</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Teams Grid -->
+      <div class="team-grid" id="teamList">
+        <!-- Teams will be loaded here -->
+      </div>
+    </div>
+  </main>
+
+  <!-- Loading Spinner -->
+  <div class="loading-spinner" id="loadingSpinner">
+    <div class="spinner"></div>
+    <p>Loading...</p>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Team Details Modal -->
+  <div class="modal" id="teamModal">
+    <div class="modal-content large">
+      <div class="modal-header">
+        <div class="modal-title">
+          <i class="fas fa-users"></i>
+          <span id="teamModalTitle">Team Details</span>
+        </div>
+        <button class="close-btn" id="closeTeamModal">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      
+      <div class="modal-body">
+        <div class="team-info">
+          <div class="team-header">
+            <div class="team-logo" id="teamLogo">
+              <!-- Team logo will be updated dynamically -->
+            </div>
+            <div class="team-details">
+              <h2 id="teamName">Team Name</h2>
+              <p id="teamCreatedBy">Created by: Unknown</p>
+              <p id="teamCreatedAt">Created: Unknown</p>
+            </div>
+            <div class="team-stats">
+              <div class="stat">
+                <span class="stat-value" id="playerCount">0</span>
+                <span class="stat-label">Players</span>
+              </div>
+              <div class="stat">
+                <span class="stat-value" id="availableSlots">10</span>
+                <span class="stat-label">Available</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="players-section">
+          <div class="players-header">
+            <h3>Players</h3>
+            <button class="btn btn-success btn-sm" id="addPlayerBtn">
+              <i class="fas fa-plus"></i>
+              Add Player
+            </button>
+          </div>
+          <div id="playersContainer" class="players-container">
+            <!-- Players will appear here -->
+          </div>
+        </div>
+      </div>
+      
+      <div class="modal-footer">
+        <button class="btn btn-outline" id="editTeamBtn">
+          <i class="fas fa-edit"></i>
+          Edit Team
+        </button>
+        <button class="btn btn-danger" id="deleteTeamBtn">
+          <i class="fas fa-trash"></i>
+          Delete Team
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Team Creation/Edit Modal -->
+  <div class="modal" id="teamFormModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="modal-title">
+          <i class="fas fa-plus"></i>
+          <span id="teamFormTitle">Create New Team</span>
+        </div>
+        <button class="close-btn" id="closeTeamFormModal">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="teamForm">
+          <div class="form-group">
+            <label for="teamNameInput">Team Name</label>
+            <input type="text" id="teamNameInput" placeholder="Enter team name" required>
+          </div>
+          <div class="form-group">
+            <label for="teamLogoSelect">Team Logo</label>
+            <div class="logo-selection">
+              <div class="logo-grid" id="logoGrid">
+                <!-- Team logos will be generated dynamically by JavaScript -->
+              </div>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-outline" id="cancelTeamForm">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="saveTeamBtn">Create Team</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Player Form Modal -->
+  <div class="modal" id="playerFormModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="modal-title">
+          <i class="fas fa-user-plus"></i>
+          <span id="playerFormTitle">Add Player</span>
+        </div>
+        <button class="close-btn" id="closePlayerFormModal">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="playerForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="playerName">Name</label>
+              <input type="text" id="playerName" placeholder="Enter player name" required>
+            </div>
+            <div class="form-group">
+              <label for="playerPhone">Phone</label>
+              <input type="tel" id="playerPhone" placeholder="Enter phone number">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="playerRoll">Roll Number</label>
+              <input type="text" id="playerRoll" placeholder="Enter roll number">
+            </div>
+            <div class="form-group">
+              <label for="playerYear">Year</label>
+              <select id="playerYear">
+                <option value="">Select year</option>
+                <option value="1">1st Year</option>
+                <option value="2">2nd Year</option>
+                <option value="3">3rd Year</option>
+                <option value="4">4th Year</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="playerDepartment">Department</label>
+              <input type="text" id="playerDepartment" placeholder="Enter department">
+            </div>
+            <div class="form-group">
+              <label for="playerSection">Section</label>
+              <input type="text" id="playerSection" placeholder="Enter section">
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-outline" id="cancelPlayerForm">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="savePlayerBtn">Save Player</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div class="modal" id="confirmModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="modal-title">
+          <i class="fas fa-exclamation-triangle"></i>
+          <span id="confirmTitle">Confirm Action</span>
+        </div>
+        <button class="close-btn" id="closeConfirmModal">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMessage">Are you sure you want to perform this action?</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" id="cancelConfirm">Cancel</button>
+        <button class="btn btn-danger" id="confirmAction">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div class="modal" id="adminLoginModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="modal-title">
+          <i class="fas fa-shield-alt"></i>
+          <span>Admin Login</span>
+        </div>
+        <button class="close-btn" id="closeAdminLoginModal">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="adminLoginForm">
+          <div class="form-group">
+            <label for="adminUsername">Username or Email</label>
+            <input type="text" id="adminUsername" placeholder="Enter your admin credentials" required>
+          </div>
+          <div class="form-group">
+            <label for="adminPassword">Password</label>
+            <input type="password" id="adminPassword" placeholder="Enter your password" required>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Login as Admin</button>
+          </div>
+        </form>
+        <div class="admin-note">
+          <i class="fas fa-info-circle"></i>
+          <p>Admin access is required for team management and tournament administration.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/teams.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

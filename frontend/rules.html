@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tournament Rules - MPL 2K25</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <i class="fas fa-trophy"></i>
+        <span>MPL 2K25</span>
+      </div>
+      
+      <div class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link" data-page="home">
+          <i class="fas fa-home"></i>
+          <span>Home</span>
+        </a>
+        <a href="teams.html" class="nav-link" data-page="teams">
+          <i class="fas fa-users"></i>
+          <span>Teams</span>
+        </a>
+        <a href="players.html" class="nav-link" data-page="players">
+          <i class="fas fa-user-friends"></i>
+          <span>Players</span>
+        </a>
+        <a href="rules.html" class="nav-link active" data-page="rules">
+          <i class="fas fa-book"></i>
+          <span>Rules</span>
+        </a>
+        <div class="nav-divider"></div>
+        <a href="#" class="nav-link" id="adminLoginBtn">
+          <i class="fas fa-shield-alt"></i>
+          <span>Admin Login</span>
+        </a>
+      </div>
+      
+      <div class="nav-toggle" id="navToggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Rules Page -->
+    <div id="rulesPage" class="page active">
+      <div class="page-header">
+        <h1>Tournament Rules & Guidelines</h1>
+        <p>Official rules and regulations for MPL 2K25 Mobile Premier League Tournament</p>
+      </div>
+
+      <!-- Rules Navigation -->
+      <div class="rules-nav">
+        <button class="rules-nav-btn active" data-section="general">General Rules</button>
+        <button class="rules-nav-btn" data-section="teams">Team Rules</button>
+        <button class="rules-nav-btn" data-section="matches">Match Rules</button>
+        <button class="rules-nav-btn" data-section="conduct">Code of Conduct</button>
+        <button class="rules-nav-btn" data-section="prizes">Prizes & Rewards</button>
+      </div>
+
+      <!-- Rules Content -->
+      <div class="rules-content">
+        <!-- General Rules Section -->
+        <section id="general" class="rules-section active">
+          <div class="rules-card">
+            <h2><i class="fas fa-info-circle"></i> General Tournament Rules</h2>
+            <div class="rules-list">
+              <div class="rule-item">
+                <h3>Tournament Format</h3>
+                <p>The MPL 2K25 tournament follows a league format with regular season matches, playoffs, and finals. Teams compete in multiple rounds to determine the ultimate champion.</p>
+              </div>
+              <div class="rule-item">
+                <h3>Eligibility</h3>
+                <p>All participants must be current students or alumni of the institution. Players must be at least 16 years old and have a valid student ID or alumni verification.</p>
+              </div>
+              <div class="rule-item">
+                <h3>Registration</h3>
+                <p>Teams must register through the official tournament website. Registration includes team information, player details, and contact information. Late registrations may not be accepted.</p>
+              </div>
+              <div class="rule-item">
+                <h3>Tournament Duration</h3>
+                <p>The tournament runs throughout the academic year 2025, with matches scheduled on weekends and holidays. The exact schedule will be announced after registration closes.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Team Rules Section -->
+        <section id="teams" class="rules-section">
+          <div class="rules-card">
+            <h2><i class="fas fa-users"></i> Team Formation Rules</h2>
+            <div class="rules-list">
+              <div class="rule-item">
+                <h3>Team Size</h3>
+                <p>Each team must have a minimum of 5 players and a maximum of 10 players. Teams can have substitutes, but only 5 players can participate in each match.</p>
+              </div>
+              <div class="rule-item">
+                <h3>Team Captain</h3>
+                <p>Each team must designate a captain who will be responsible for communication with tournament officials and making team decisions.</p>
+              </div>
+              <div class="rule-item">
+                <h3>Player Substitution</h3>
+                <p>Teams can substitute players between matches but not during active gameplay. All substitutions must be reported to tournament officials before the match begins.</p>
+              </div>
+              <div class="rule-item">
+                <h3>Team Name</h3>
+                <p>Team names must be appropriate and respectful. Offensive, discriminatory, or inappropriate names will not be allowed and may result in disqualification.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Match Rules Section -->
+        <section id="matches" class="rules-section">
+          <div class="rules-card">
+            <h2><i class="fas fa-gamepad"></i> Match Rules & Regulations</h2>
+            <div class="rules-list">
+              <div class="rule-item">
+                <h3>Match Format</h3>
+                <p>Matches are played in a best-of-three format. The first team to win two rounds wins the match. Each round has a maximum duration of 20 minutes.</p>
+              </div>
+              <div class="rule-item">
+                <h3>Game Settings</h3>
+                <p>All matches must be played with standard tournament settings. Custom settings, cheats, or modifications are strictly prohibited and will result in immediate disqualification.</p>
+              </div>
+              <div class="rule-item">
+                <h3>Technical Issues</h3>
+                <p>In case of technical difficulties, teams have 10 minutes to resolve the issue. If the problem persists, the match may be rescheduled or forfeited.</p>
+              </div>
+              <div class="rule-item">
+                <h3>Match Recording</h3>
+                <p>All matches must be recorded for review purposes. Teams are responsible for ensuring their matches are properly recorded and submitted to tournament officials.</p>
+              </div>
+              <div class="rule-item">
+                <h3>Disconnection Policy</h3>
+                <p>If a player disconnects during a match, the team can continue with remaining players. If more than 2 players disconnect, the match will be paused and rescheduled.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Code of Conduct Section -->
+        <section id="conduct" class="rules-section">
+          <div class="rules-card">
+            <h2><i class="fas fa-shield-alt"></i> Code of Conduct</h2>
+            <div class="rules-list">
+              <div class="rule-item">
+                <h3>Sportsmanship</h3>
+                <p>All participants must maintain good sportsmanship throughout the tournament. Respect for opponents, officials, and fellow players is mandatory.</p>
+              </div>
+              <div class="rule-item">
+                <h3>Fair Play</h3>
+                <p>Cheating, exploiting bugs, or using unauthorized software is strictly prohibited. Violations will result in immediate disqualification and potential ban from future tournaments.</p>
+              </div>
+              <div class="rule-item">
+                <h3>Communication</h3>
+                <p>Inappropriate language, harassment, or toxic behavior in chat or voice communication will not be tolerated. Offenders may face penalties or disqualification.</p>
+              </div>
+              <div class="rule-item">
+                <h3>Respect for Officials</h3>
+                <p>Tournament officials' decisions are final. Disputing or arguing with officials may result in penalties or disqualification.</p>
+              </div>
+              <div class="rule-item">
+                <h3>Penalty System</h3>
+                <p>Violations of the code of conduct will result in warnings, point deductions, or disqualification depending on the severity of the offense.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Prizes Section -->
+        <section id="prizes" class="rules-section">
+          <div class="rules-card">
+            <h2><i class="fas fa-trophy"></i> Prizes & Rewards</h2>
+            <div class="rules-list">
+              <div class="rule-item">
+                <h3>Championship Prize</h3>
+                <p>The winning team will receive a cash prize of ₹50,000, championship trophies, and recognition certificates. Individual players will also receive medals.</p>
+              </div>
+              <div class="rule-item">
+                <h3>Runner-up Prize</h3>
+                <p>The second-place team will receive ₹25,000, runner-up trophies, and recognition certificates for all team members.</p>
+              </div>
+              <div class="rule-item">
+                <h3>Third Place Prize</h3>
+                <p>The third-place team will receive ₹15,000, bronze medals, and recognition certificates.</p>
+              </div>
+              <div class="rule-item">
+                <h3>Individual Awards</h3>
+                <p>Special awards will be given for MVP (Most Valuable Player), Best Captain, and Most Improved Player based on tournament performance.</p>
+              </div>
+              <div class="rule-item">
+                <h3>Participation Certificates</h3>
+                <p>All registered participants will receive participation certificates and tournament merchandise as a token of appreciation.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+
+
+  <script src="js/auth.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/rules.js"></script>
+</body>
+</html>

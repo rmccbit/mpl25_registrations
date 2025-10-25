@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MPL 2K25 - Mobile Premier League Tournament</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <i class="fas fa-trophy"></i>
+        <span>MPL 2K25</span>
+      </div>
+      
+      <div class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link active" data-page="home">
+          <i class="fas fa-home"></i>
+          <span>Home</span>
+        </a>
+        <a href="teams.html" class="nav-link" data-page="teams">
+          <i class="fas fa-users"></i>
+          <span>Teams</span>
+        </a>
+        <a href="players.html" class="nav-link" data-page="players">
+          <i class="fas fa-user-friends"></i>
+          <span>Players</span>
+        </a>
+        <!-- <a href="rules.html" class="nav-link" data-page="rules">
+          <i class="fas fa-book"></i>
+          <span>Rules</span>
+        </a> -->
+        <div class="nav-divider"></div>
+        <a href="#" class="nav-link" id="adminLoginBtn">
+          <i class="fas fa-shield-alt"></i>
+          <span>Admin Login</span>
+        </a>
+      </div>
+      
+      <div class="nav-toggle" id="navToggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1 class="hero-title">
+          <span class="hero-subtitle">Welcome to</span>
+          MPL 2K25
+          <span class="hero-accent">Maths Premier League</span>
+        </h1>
+        <p class="hero-description">
+          Join the ultimate Maths gaming tournament featuring the best teams and players. 
+          Experience competitive gaming at its finest with professional tournaments, 
+          exciting matches, and amazing prizes.
+        </p>
+        <div class="hero-actions">
+          <a href="teams.html" class="btn btn-primary btn-lg">
+            <i class="fas fa-users"></i>
+            <span>View Teams</span>
+          </a>
+          <a href="players.html" class="btn btn-outline btn-lg">
+            <i class="fas fa-user-friends"></i>
+            <span>Browse Players</span>
+          </a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="tournament-badge">
+          <i class="fas fa-trophy"></i>
+          <span>Tournament</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- Loading Spinner -->
+  <div class="loading-spinner" id="loadingSpinner">
+    <div class="spinner"></div>
+    <p>Loading...</p>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-container" id="toastContainer"></div>
+  <!-- Admin Login Modal -->
+  <div class="modal" id="adminLoginModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="modal-title">
+          <i class="fas fa-shield-alt"></i>
+          <span>Admin Login</span>
+        </div>
+        <button class="close-btn" id="closeAdminLoginModal">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="adminLoginForm">
+          <div class="form-group">
+            <label for="adminUsername">Username or Email</label>
+            <input type="text" id="adminUsername" placeholder="Enter your admin credentials" required>
+          </div>
+          <div class="form-group">
+            <label for="adminPassword">Password</label>
+            <input type="password" id="adminPassword" placeholder="Enter your password" required>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Login as Admin</button>
+          </div>
+        </form>
+        <div class="admin-note">
+          <i class="fas fa-info-circle"></i>
+          <p>Admin access is required for team management and tournament administration.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Login Modal
+  <div class="modal" id="adminLoginModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="modal-title">
+          <i class="fas fa-shield-alt"></i>
+          <span>Admin Login</span>
+        </div>
+        <button class="close-btn" id="closeAdminLoginModal">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="adminLoginForm">
+          <div class="form-group">
+            <label for="adminUsername">Username or Email</label>
+            <input type="text" id="adminUsername" placeholder="Enter your admin credentials" required>
+          </div>
+          <div class="form-group">
+            <label for="adminPassword">Password</label>
+            <input type="password" id="adminPassword" placeholder="Enter your password" required>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Login as Admin</button>
+          </div>
+        </form>
+        <div class="admin-note">
+          <i class="fas fa-info-circle"></i>
+          <p>Admin access is required for team management and tournament administration.</p>
+        </div>
+      </div>
+    </div>
+  </div> -->
+
+  <script src="js/auth.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/landing.js"></script>
+</body>
+</html>
